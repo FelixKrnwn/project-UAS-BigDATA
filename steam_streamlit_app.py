@@ -11,7 +11,7 @@ st.set_page_config(
     layout="wide"
 )
 
-DEFAULT_FILE = "dataset/processed/steam_game_reviews_clean.csv"
+DEFAULT_FILE = "steam_game_reviews_clean.csv"
 
 
 @st.cache_data(show_spinner="Memuat dataset...")
