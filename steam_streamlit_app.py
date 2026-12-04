@@ -14,13 +14,50 @@ st.set_page_config(
 DEFAULT_FILE = "steam_game_reviews_clean.csv"
 
 
-@st.cache_data(show_spinner="Memuat dataset...")
+@st.cache_resource(show_spinner="Memuat dataset...")
 def load_data(file_path):
-    df = pd.read_csv(file_path, low_memory=False)
+    df = pd.read_csv(
+        file_path,
+        low_memory=False
+    )
 
+  
     for col in ["hours_played", "helpful", "funny"]:
         if col in df.columns:
-            df[col] = pd.to_numeric(df[col], errors="coerce")
+            df[col] = pd.to_numeric(
+                df[col],
+                errors="coerce"
+            )
+
+   
+    if "date" in df.columns:
+        years = (
+            df["date"]
+            .astype("string")
+            .str.extract(
+                r"\b(20\d{2}|19\d{2})\b",
+                expand=False
+            )
+        )
+
+        df["tahun"] = pd.to_numeric(
+            years,
+            errors="coerce"
+        )
+
+   
+    if "recommendation" in df.columns:
+        df["recommendation"] = (
+            df["recommendation"]
+            .astype("string")
+            .str.strip()
+        )
+
+        df["recommendation"] = (
+            df["recommendation"]
+            .fillna("Tidak diketahui")
+            .replace("", "Tidak diketahui")
+        )
 
     return df
 
@@ -68,7 +105,6 @@ if missing:
     st.stop()
 
 
-# Simpan total data asli sebelum filter
 total_dataset = len(df)
 
 def extract_year(value):
@@ -136,23 +172,18 @@ with st.sidebar:
 
 
 
-filtered = df.copy()
 
-# Filter rekomendasi
-filtered = filtered[
-    filtered["recommendation"].isin(selected_rec)
-]
+mask = df["recommendation"].isin(selected_rec)
+
 
 if set(selected_years) != set(year_values):
-    filtered = filtered[
-        filtered["tahun"].isin(selected_years)
-    ]
+    mask &= df["tahun"].isin(selected_years)
 
-# Filter game
+
 if selected_games:
-    filtered = filtered[
-        filtered["game_name"].astype(str).isin(selected_games)
-    ]
+    mask &= df["game_name"].isin(selected_games)
+
+filtered = df.loc[mask]
 
 
 total_reviews = len(filtered)
