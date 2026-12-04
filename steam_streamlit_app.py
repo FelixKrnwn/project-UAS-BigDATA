@@ -256,7 +256,7 @@ with left:
 
         st.plotly_chart(
             fig,
-            use_container_width=True
+            width="stretch"
         )
     else:
         st.info("Tidak ada data rekomendasi.")
@@ -283,7 +283,7 @@ with right:
 
         st.plotly_chart(
             fig,
-            use_container_width=True
+            width="stretch"
         )
     else:
         st.info("Tidak ada data tahun untuk filter ini.")
@@ -312,7 +312,7 @@ with left:
 
         st.plotly_chart(
             fig,
-            use_container_width=True
+            width="stretch"
         )
 
 with right:
@@ -333,7 +333,7 @@ with right:
 
         st.plotly_chart(
             fig,
-            use_container_width=True
+            width="stretch"
         )
 
 
@@ -357,7 +357,7 @@ with left:
 
         st.plotly_chart(
             fig,
-            use_container_width=True
+            width="stretch"
         )
 
 with right:
@@ -378,7 +378,7 @@ with right:
 
         st.plotly_chart(
             fig,
-            use_container_width=True
+            width="stretch"
         )
 
 
@@ -407,7 +407,7 @@ if not hours_data.empty:
 
     st.plotly_chart(
         fig,
-        use_container_width=True
+        width="stretch"
     )
 
     st.caption(
@@ -469,7 +469,7 @@ if not game_stats.empty:
 
     st.plotly_chart(
         fig,
-        use_container_width=True
+        width="stretch"
     )
 
     st.caption(
@@ -492,7 +492,7 @@ with st.expander("Lihat data yang sedang dianalisis"):
 
     st.dataframe(
         filtered.head(1000),
-        use_container_width=True
+        width="stretch"
     )
 
     st.download_button(
